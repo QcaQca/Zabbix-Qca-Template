@@ -271,6 +271,215 @@ zabbix_export:
                 - tag: scope
                   value: availability
       discovery_rules:
+        - uuid: ea6e1784ca3c47eea10b9a68f4035e33
+          name: 'CPU Discovery'
+          type: SNMP_AGENT
+          snmp_oid: 'discovery[{#SNMPVALUE},1.3.6.1.4.1.21317.1.3.1.2,{#SENSOR_DESCR},1.3.6.1.4.1.21317.1.3.1.13]'
+          key: cpu.discovery
+          delay: 12h
+          filter:
+            evaltype: AND
+            conditions:
+              - macro: '{#SENSOR_DESCR}'
+                value: 'CPU*'
+              - macro: '{#SNMPVALUE}'
+                value: '[1-9]+'
+          description: 'Scanning ATEN-IPMI-MIB::cpuTable'
+          item_prototypes:
+            - uuid: 333f1a0f68b147b49c67f33e8378dc47
+              name: '{#SENSOR_DESCR}: Cpu Core'
+              type: SNMP_AGENT
+              snmp_oid: 'get[1.3.6.1.4.1.21317.1.6.2.1.4.{#SNMPINDEX}]'
+              key: 'sensor.cpu.core.[sensorReading.{#SNMPINDEX}]'
+              delay: 1h
+              trends: '0'
+              description: |
+                mib:ATEN-IPMI-MIB
+                The number of processor cores.
+              tags:
+                - tag: component
+                  value: cpu
+                - tag: data
+                  value: snmp
+            - uuid: 9e70e7cba74d4be7b4fe962e1f010a99
+              name: '{#SENSOR_DESCR}: Cpu Core Active'
+              type: SNMP_AGENT
+              snmp_oid: 'get[1.3.6.1.4.1.21317.1.6.2.1.5.{#SNMPINDEX}]'
+              key: 'sensor.cpu.coreactive.[sensorReading.{#SNMPINDEX}]'
+              delay: 1h
+              trends: '0'
+              description: |
+                mib:ATEN-IPMI-MIB
+                The number of active processor cores.
+              tags:
+                - tag: component
+                  value: cpu
+                - tag: data
+                  value: snmp
+            - uuid: cf884dc17e8e4601a01357e42266fa2c
+              name: '{#SENSOR_DESCR}: Cpu Manufacturer'
+              type: SNMP_AGENT
+              snmp_oid: 'get[1.3.6.1.4.1.21317.1.6.2.1.6.{#SNMPINDEX}]'
+              key: 'sensor.cpu.manufacturer.[sensorReading.{#SNMPINDEX}]'
+              delay: 1h
+              value_type: TEXT
+              description: |
+                Mib:ATEN-IPMI-MIB
+                CPU Manufacturer
+              tags:
+                - tag: component
+                  value: cpu
+                - tag: data
+                  value: snmp
+            - uuid: 32be00ccd8284a13817f7c6824dc3e6d
+              name: '{#SENSOR_DESCR}: Cpu Name'
+              type: SNMP_AGENT
+              snmp_oid: 'get[1.3.6.1.4.1.21317.1.6.2.1.2.{#SNMPINDEX}]'
+              key: 'sensor.cpu.name.[sensorReading.{#SNMPINDEX}]'
+              delay: 1h
+              value_type: TEXT
+              tags:
+                - tag: component
+                  value: cpu
+                - tag: data
+                  value: snmp
+            - uuid: 8b03f65f79214666afdb3b83979c3c7a
+              name: '{#SENSOR_DESCR}: Cpu Speed'
+              type: SNMP_AGENT
+              snmp_oid: 'get[1.3.6.1.4.1.21317.1.6.2.1.3.{#SNMPINDEX}]'
+              key: 'sensor.cpu.speed.[sensorReading.{#SNMPINDEX}]'
+              delay: 1h
+              trends: '0'
+              units: MHz
+              description: |
+                mib:ATEN-IPMI-MIB
+                Processor speed (MHz).
+              tags:
+                - tag: component
+                  value: cpu
+                - tag: data
+                  value: snmp
+        - uuid: e47e3ac3183c44258f37ca2154761e1b
+          name: 'DIMM Discovery'
+          type: SNMP_AGENT
+          snmp_oid: 'discovery[{#SNMPVALUE},1.3.6.1.4.1.21317.1.3.1.2,{#SENSOR_DESCR},1.3.6.1.4.1.21317.1.3.1.13]'
+          key: dimm.discovery
+          delay: 12h
+          filter:
+            evaltype: AND
+            conditions:
+              - macro: '{#SENSOR_DESCR}'
+                value: 'P1-DIMM*'
+              - macro: '{#SENSOR_DESCR}'
+                value: 'P2-DIMM*'
+              - macro: '{#SNMPVALUE}'
+                value: '[1-9]+'
+          description: 'Scanning ATEN-IPMI-MIB::cpuTable'
+          item_prototypes:
+            - uuid: eb8b0cd649b844118858734903fa10e8
+              name: '{#SENSOR_DESCR}: Dimm location'
+              type: SNMP_AGENT
+              snmp_oid: 'get[1.3.6.1.4.1.21317.1.6.3.1.2.{#SNMPINDEX}]'
+              key: 'sensor.dimm.location.[sensorReading.{#SNMPINDEX}]'
+              delay: 1h
+              description: |
+                MIB: ATEN-IPMI-MIB
+                The location of this DIMM.
+              tags:
+                - tag: componnent
+                  value: Dimm
+            - uuid: c630cd78a6694877a38e2ae72309ead2
+              name: '{#SENSOR_DESCR}: Dimm Manufacturer'
+              type: SNMP_AGENT
+              snmp_oid: 'get[1.3.6.1.4.1.21317.1.6.3.1.8.{#SNMPINDEX}]'
+              key: 'sensor.dimm.Manufacturer.[sensorReading.{#SNMPINDEX}]'
+              delay: 1h
+              value_type: TEXT
+              description: |
+                MIB: ATEN-IPMI-MIB
+                The manufacturer of this DIMM.
+              tags:
+                - tag: componnent
+                  value: Dimm
+            - uuid: 05e5242c196146ac9cf5a96819fea567
+              name: '{#SENSOR_DESCR}: Dimm MaxCapSpeed'
+              type: SNMP_AGENT
+              snmp_oid: 'get[1.3.6.1.4.1.21317.1.6.3.1.3.{#SNMPINDEX}]'
+              key: 'sensor.dimm.MaxCapSpeed.[sensorReading.{#SNMPINDEX}]'
+              delay: 1h
+              units: MHz
+              description: |
+                MIB: ATEN-IPMI-MIB
+                The max capable speed (MHz) of this DIMM.
+              tags:
+                - tag: componnent
+                  value: Dimm
+            - uuid: 0cd58c9d95af4ab5a038a2958a3e64cd
+              name: '{#SENSOR_DESCR}: Dimm number'
+              type: SNMP_AGENT
+              snmp_oid: 'get[1.3.6.1.4.1.21317.1.6.3.1.1.{#SNMPINDEX}]'
+              key: 'sensor.dimm.number.[sensorReading.{#SNMPINDEX}]'
+              delay: 1h
+              description: |
+                MIB: ATEN-IPMI-MIB
+                A unique value, greater than zero, for each DIMM.  It
+                is recommended that values are assigned contiguously
+                starting from 1.
+              tags:
+                - tag: componnent
+                  value: Dimm
+            - uuid: e65f1df353774900b8052558c328bfff
+              name: '{#SENSOR_DESCR}: Dimm OpSpeed'
+              type: SNMP_AGENT
+              snmp_oid: 'get[1.3.6.1.4.1.21317.1.6.3.1.4.{#SNMPINDEX}]'
+              key: 'sensor.dimm.OpSpeed.[sensorReading.{#SNMPINDEX}]'
+              delay: 1h
+              units: MHz
+              description: |
+                MIB: ATEN-IPMI-MIB
+                The current operation speed (MHz) of this DIMM.
+              tags:
+                - tag: componnent
+                  value: Dimm
+            - uuid: 1d16258c5694441e86adcf3fd9c554a8
+              name: '{#SENSOR_DESCR}: Dimm PartNo'
+              type: SNMP_AGENT
+              snmp_oid: 'get[1.3.6.1.4.1.21317.1.6.3.1.7.{#SNMPINDEX}]'
+              key: 'sensor.dimm.PartNo.[sensorReading.{#SNMPINDEX}]'
+              delay: 1h
+              value_type: TEXT
+              description: |
+                MIB: ATEN-IPMI-MIB
+                The serial number of this DIMM.
+              tags:
+                - tag: componnent
+                  value: Dimm
+            - uuid: 81465644f6e54bf38202ba29ee8eea25
+              name: '{#SENSOR_DESCR}: Dimm SerialNo'
+              type: SNMP_AGENT
+              snmp_oid: 'get[1.3.6.1.4.1.21317.1.6.3.1.6.{#SNMPINDEX}]'
+              key: 'sensor.dimm.SerialNo.[sensorReading.{#SNMPINDEX}]'
+              delay: 1h
+              value_type: TEXT
+              description: |
+                MIB: ATEN-IPMI-MIB
+                The serial number of this DIMM.
+              tags:
+                - tag: componnent
+                  value: Dimm
+            - uuid: 341a3cca874e463098f54d3ed52f09c2
+              name: '{#SENSOR_DESCR}: Dimm size'
+              type: SNMP_AGENT
+              snmp_oid: 'get[1.3.6.1.4.1.21317.1.6.3.1.5.{#SNMPINDEX}]'
+              key: 'sensor.dimm.size.[sensorReading.{#SNMPINDEX}]'
+              delay: 1h
+              units: MBytes
+              description: |
+                MIB: ATEN-IPMI-MIB
+                The size (MBytes) of this DIMM.
+              tags:
+                - tag: componnent
+                  value: Dimm
         - uuid: e31995e21b3942e58b7ed451f57f0360
           name: 'FAN Discovery'
           type: SNMP_AGENT
@@ -299,6 +508,8 @@ zabbix_export:
               tags:
                 - tag: component
                   value: fan
+                - tag: data
+                  value: snmp
               trigger_prototypes:
                 - uuid: 7d54c787e11d45d2a61933f8be460c84
                   expression: 'max(/Supermicro Aten by SNMP/sensor.fan.speed.percentage[sensorReading.{#SNMPINDEX}],60s)=0'
@@ -616,6 +827,8 @@ zabbix_export:
               tags:
                 - tag: component
                   value: temperature
+                - tag: data
+                  value: snmp
               trigger_prototypes:
                 - uuid: 1a48aee477d54d34bdea47fc6027968c
                   expression: 'avg(/Supermicro Aten by SNMP/sensor.temp.value[sensorReading.{#SNMPINDEX}],5m)>{$TEMP_CRIT:"{#SENSOR_DESCR}"}'
@@ -858,6 +1071,8 @@ zabbix_export:
               tags:
                 - tag: component
                   value: voltage
+                - tag: data
+                  value: snmp
           graph_prototypes:
             - uuid: 682b6694e08347c890466c08e41a94bd
               name: Volatages
@@ -901,8 +1116,8 @@ zabbix_export:
             description: 'Warning threshold of the average ICMP response time in seconds. No less than 0.'
             regex: '^-?([0-9]+|(([0-9]+)\.([0-9]+)))$'
         - macro: '{$SNMP.TIMEOUT}'
-          value: 5m
-          description: 'Time interval for the SNMP availability trigger.'
+          value: 10m
+          description: 'Time interval for the SNMP availability trigger. org 5m'
           config:
             type: TEXT
             priority: '4'
